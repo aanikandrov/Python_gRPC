@@ -13,7 +13,7 @@ class ChatServicer(chat_pb2_grpc.ChatServiceServicer):
     def SendMessage(self, request, context):
 
         # Получил сообщение от клиента
-        print(f"Получен единичный запрос от {request.sender}: {request.text}")
+        print(f"Получен единичный запрос \"{request.text}\" (от {request.sender}): ")
 
         # Отвечает обратно
         response = chat_pb2.MessageResponse(
@@ -29,7 +29,7 @@ class ChatServicer(chat_pb2_grpc.ChatServiceServicer):
 
     def ChatStream(self, request_iterator, context):
         for request in request_iterator:
-            print(f"Пришёл потоковый запрос\"{request.text}\" (от {request.sender} в {datetime.now().strftime("%H:%M:%S")})")
+            print(f"Пришёл потоковый запрос \"{request.text}\" (от {request.sender} в {datetime.now().strftime("%H:%M:%S")})")
 
             response = chat_pb2.MessageResponse(
                 text=f"{request.text[::-1]}", # сообщение в обратном порядке
