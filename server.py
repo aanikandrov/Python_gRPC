@@ -1,12 +1,10 @@
-from urllib import response
-
 import grpc
 from concurrent import futures
 import time
-import chat_pb2
-import chat_pb2_grpc
-from datetime import datetime
 
+from datetime import datetime
+import proto
+from proto import chat_pb2, chat_pb2_grpc
 
 class ChatServicer(chat_pb2_grpc.ChatServiceServicer):
 
@@ -21,7 +19,7 @@ class ChatServicer(chat_pb2_grpc.ChatServiceServicer):
             sender="server",
             timestamp=datetime.now().strftime("%H:%M:%S")
         )
-        print(f"Ответил: \"{response.text}\"\n")
+        print(f"Отправил ответ: \"{response.text}\"\n")
 
         # Возвращает ответ
         return response

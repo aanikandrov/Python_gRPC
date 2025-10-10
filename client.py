@@ -1,6 +1,5 @@
 import grpc
-import chat_pb2
-import chat_pb2_grpc
+from proto import chat_pb2, chat_pb2_grpc
 import time
 
 
