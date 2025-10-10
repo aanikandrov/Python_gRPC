@@ -45,7 +45,7 @@ class ChatServicer(chat_pb2_grpc.ChatServiceServicer):
             yield response
 
 
-def serve():
+def server_run():
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=10))
     chat_pb2_grpc.add_ChatServiceServicer_to_server(ChatServicer(), server)
     server.add_insecure_port('[::]:50051')
@@ -60,4 +60,4 @@ def serve():
 
 
 if __name__ == '__main__':
-    serve()
+    server_run()
