@@ -10,24 +10,28 @@ def run():
 
     # Простой запрос-ответ
     print("--- Простой запрос ---")
-    response = stub.SendMessage(chat_pb2.MessageRequest(
+
+    request = chat_pb2.MessageRequest(
         text="Привет!",
-        sender="Клиент"
-    ))
+        sender="client"
+    )
+    response = stub.SendMessage(request)
+
     print(f"Ответ: \"{response.text}\" (от {response.sender} в {response.timestamp})")
 
     # Потоковая передача
     print("\n--- Потоковый чат ---")
 
     def generate_messages():
-        messages = ["Как дела?", "Что нового?", "Пока!"]
+        messages = ["Как дела", "Что нового", "Скинь лабу по ТСиОСМ", "Пока"]
         for msg in messages:
-            yield chat_pb2.MessageRequest(text=msg, sender="Клиент")
+            yield chat_pb2.MessageRequest(text=msg, sender="client")
             time.sleep(1)
 
     responses = stub.ChatStream(generate_messages())
+
     for response in responses:
-        print(f"Потоковый ответ: {response.text} (в {response.timestamp})")
+        print(f"Потоковый ответ: {response.text} (от {response.sender} в {response.timestamp})")
 
 
 if __name__ == '__main__':
