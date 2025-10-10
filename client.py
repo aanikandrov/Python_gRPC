@@ -4,7 +4,7 @@ import chat_pb2_grpc
 import time
 
 
-def run():
+def client_run():
     channel = grpc.insecure_channel('localhost:50051')
     stub = chat_pb2_grpc.ChatServiceStub(channel)
 
@@ -35,4 +35,4 @@ def run():
 
 
 if __name__ == '__main__':
-    run()
+    client_run()
