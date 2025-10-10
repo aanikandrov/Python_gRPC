@@ -5,33 +5,36 @@ import time
 
 
 def client_run():
+    print()
     channel = grpc.insecure_channel('localhost:50051')
     stub = chat_pb2_grpc.ChatServiceStub(channel)
 
     # Простой запрос-ответ
-    print("--- Простой запрос ---")
+
+    message_text = "Привет!"
+    print(f"Отправил единичный запрос \"{message_text}\"")
 
     request = chat_pb2.MessageRequest(
-        text="Привет!",
+        text=message_text,
         sender="client"
     )
     response = stub.SendMessage(request)
-
-    print(f"Ответ: \"{response.text}\" (от {response.sender} в {response.timestamp})")
+    print(f"Пришёл ответ: \"{response.text}\" (от {response.sender} в {response.timestamp})\n")
 
     # Потоковая передача
-    print("\n--- Потоковый чат ---")
 
     def generate_messages():
         messages = ["Как дела", "Что нового", "Скинь лабу по ТСиОСМ", "Пока"]
+
         for msg in messages:
+            print(f"Отправил потоковое сообщение \"{msg}\"")
             yield chat_pb2.MessageRequest(text=msg, sender="client")
             time.sleep(1)
 
     responses = stub.ChatStream(generate_messages())
 
     for response in responses:
-        print(f"Потоковый ответ: {response.text} (от {response.sender} в {response.timestamp})")
+        print(f"Пришёл ответ: {response.text} (от {response.sender} в {response.timestamp})\n")
 
 
 if __name__ == '__main__':
