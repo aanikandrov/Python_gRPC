@@ -14,7 +14,7 @@ def run():
         text="Привет!",
         sender="Клиент"
     ))
-    print(f"Ответ: {response.text} (от {response.sender} в {response.timestamp})")
+    print(f"Ответ: \"{response.text}\" (от {response.sender} в {response.timestamp})")
 
     # Потоковая передача
     print("\n--- Потоковый чат ---")
