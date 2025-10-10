@@ -3,7 +3,7 @@
 import grpc
 import warnings
 
-import chat_pb2 as chat__pb2
+from . import chat_pb2 as chat__pb2
 
 GRPC_GENERATED_VERSION = '1.75.1'
 GRPC_VERSION = grpc.__version__
@@ -26,7 +26,7 @@ if _version_not_supported:
 
 
 class ChatServiceStub(object):
-    """ОПРЕДЕЛЕНИЕ СЕРВИСА - что можно делать?
+    """ОПРЕДЕЛЕНИЕ СЕРВИСА
     """
 
     def __init__(self, channel):
@@ -48,7 +48,7 @@ class ChatServiceStub(object):
 
 
 class ChatServiceServicer(object):
-    """ОПРЕДЕЛЕНИЕ СЕРВИСА - что можно делать?
+    """ОПРЕДЕЛЕНИЕ СЕРВИСА
     """
 
     def SendMessage(self, request, context):
@@ -87,7 +87,7 @@ def add_ChatServiceServicer_to_server(servicer, server):
 
  # This class is part of an EXPERIMENTAL API.
 class ChatService(object):
-    """ОПРЕДЕЛЕНИЕ СЕРВИСА - что можно делать?
+    """ОПРЕДЕЛЕНИЕ СЕРВИСА
     """
 
     @staticmethod
