@@ -1,9 +1,5 @@
+Библиотека для генерации proto - Protocol Buffers
 pip install grpcio grpcio-tools
-
-Библиотека для генерации - Protocol Buffers
 
 cd proto
 python -m grpc_tools.protoc --python_out=. --grpc_python_out=. -I. chat.proto
-
-python server.py
-python client.py
