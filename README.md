@@ -1,12 +1,15 @@
-ТСиОСМ. Лаба 1
+ТСиОСМ, Лаба 1
 
 Python gRPC
 
+- Сервер ревёрсит сообщения клиента
+- Есть общения единичными сообщениями (Unary RPC) и потоком (Streaming RPC)
 
 Работа сервера:
 
-<img width="528" height="481" alt="image" src="https://github.com/user-attachments/assets/1a6abf82-0b63-4279-b9e1-2b838b5039c7" />
+<img width="537" height="443" alt="image" src="https://github.com/user-attachments/assets/c01dfa7b-05a4-486e-8b9f-20a37dcf344a" />
+
 
 Работа клиента:
 
-<img width="536" height="315" alt="image" src="https://github.com/user-attachments/assets/8297d0a5-ca19-4793-ae11-8ed984b0a8c3" />
+<img width="546" height="496" alt="image" src="https://github.com/user-attachments/assets/843e307b-759f-4f2d-8fec-ab976f32bc0e" />
