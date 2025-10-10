@@ -1,7 +1,7 @@
-// Указываем версию синтаксиса
+// Версия синтаксиса
 syntax = "proto3";
 
-// ОПРЕДЕЛЕНИЕ СЕРВИСА - что можно делать?
+// ОПРЕДЕЛЕНИЕ СЕРВИСА
 service ChatService {
   // Простой RPC - запрос-ответ
   rpc SendMessage (MessageRequest) returns (MessageResponse) {}
@@ -10,7 +10,7 @@ service ChatService {
   rpc ChatStream (stream MessageRequest) returns (stream MessageResponse) {}
 }
 
-// ОПРЕДЕЛЕНИЕ СООБЩЕНИЙ - какие данные передавать?
+// ОПРЕДЕЛЕНИЕ СООБЩЕНИЙ
 message MessageRequest {
   string text = 1;    // Поле "text" типа string, тег №1
   string sender = 2;  // Поле "sender" типа string, тег №2
