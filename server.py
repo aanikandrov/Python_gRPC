@@ -1,3 +1,5 @@
+from urllib import response
+
 import grpc
 from concurrent import futures
 import time
@@ -7,14 +9,22 @@ from datetime import datetime
 
 
 class ChatServicer(chat_pb2_grpc.ChatServiceServicer):
+
     def SendMessage(self, request, context):
+
+        # Получил сообщение от клиента
         print(f"Получено сообщение от {request.sender}: {request.text}")
+
+        # Отвечает обратно
         response = chat_pb2.MessageResponse(
             text=f"Ответ на: '{request.text}'",
             sender="Сервер",
             timestamp=datetime.now().strftime("%H:%M:%S")
         )
+
+        # Возвращает ответ
         return response
+
 
     def ChatStream(self, request_iterator, context):
         for request in request_iterator:
@@ -24,6 +34,11 @@ class ChatServicer(chat_pb2_grpc.ChatServiceServicer):
                 sender="Сервер",
                 timestamp=datetime.now().strftime("%H:%M:%S")
             )
+
+            # yield - ключевое слово для создания генераторов
+                # return - останавливает функцию
+                # yield - ставит на паузу, возвращает значение, сохраняет состояние функции
+                    # чтобы продолжить с того места где остановились в следующий вызов
             yield response
 
 
