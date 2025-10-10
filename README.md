@@ -14,4 +14,5 @@ Python gRPC
 
 Работа клиента:
 
-<img width="639" height="500" alt="image" src="https://github.com/user-attachments/assets/5ec0e39a-3fcd-465c-a19c-477e12910930" />
+<img width="637" height="499" alt="image" src="https://github.com/user-attachments/assets/403425ec-71e0-4f1f-8158-ffba47aecadd" />
+
