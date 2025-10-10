@@ -13,7 +13,7 @@ class ChatServicer(chat_pb2_grpc.ChatServiceServicer):
     def SendMessage(self, request, context):
 
         # Получил сообщение от клиента
-        print(f"Получено единичный запрос от {request.sender}: {request.text}")
+        print(f"Получен единичный запрос от {request.sender}: {request.text}")
 
         # Отвечает обратно
         response = chat_pb2.MessageResponse(

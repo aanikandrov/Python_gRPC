@@ -27,7 +27,7 @@ def client_run():
         messages = ["Как дела", "Что нового", "Скинь лабу по ТСиОСМ", "Пока"]
 
         for msg in messages:
-            print(f"Отправил потоковое сообщение \"{msg}\"")
+            print(f"Отправил потоковый запрос \"{msg}\"")
             yield chat_pb2.MessageRequest(text=msg, sender="client")
             time.sleep(1)
 
