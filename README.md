@@ -7,12 +7,12 @@ Python gRPC
 
 Работа сервера:
 
-<img width="649" height="481" alt="image" src="https://github.com/user-attachments/assets/934a7ed1-a9e9-4adb-b5ee-51bd173707d3" />
+<img width="650" height="480" alt="image" src="https://github.com/user-attachments/assets/32cda725-6ccb-4cf5-93a5-bf12b94d47be" />
 
 
 
 
 Работа клиента:
 
-<img width="637" height="499" alt="image" src="https://github.com/user-attachments/assets/403425ec-71e0-4f1f-8158-ffba47aecadd" />
+<img width="648" height="499" alt="image" src="https://github.com/user-attachments/assets/b067933d-f224-433d-a395-95950beda41b" />
 
