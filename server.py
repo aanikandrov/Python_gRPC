@@ -13,7 +13,7 @@ class ChatServicer(chat_pb2_grpc.ChatServiceServicer):
     def SendMessage(self, request, context):
 
         # Получил сообщение от клиента
-        print(f"Получено единичное сообщение от {request.sender}: {request.text}")
+        print(f"Получено единичный запрос от {request.sender}: {request.text}")
 
         # Отвечает обратно
         response = chat_pb2.MessageResponse(
@@ -29,14 +29,14 @@ class ChatServicer(chat_pb2_grpc.ChatServiceServicer):
 
     def ChatStream(self, request_iterator, context):
         for request in request_iterator:
-            print(f"Пришло потоковое сообщение от {request.sender}: \"{request.text}\"")
+            print(f"Пришёл потоковый запрос\"{request.text}\" (от {request.sender} в {datetime.now().strftime("%H:%M:%S")})")
 
             response = chat_pb2.MessageResponse(
                 text=f"{request.text[::-1]}", # сообщение в обратном порядке
                 sender="server",
                 timestamp=datetime.now().strftime("%H:%M:%S")
             )
-            print(f"Ответил: {response.text}\n")
+            print(f"Ответил: \"{response.text}\"\n")
 
             # yield - ключевое слово для создания генераторов
                 # return - останавливает функцию
@@ -46,11 +46,13 @@ class ChatServicer(chat_pb2_grpc.ChatServiceServicer):
 
 
 def server_run():
+    print()
+
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=10))
     chat_pb2_grpc.add_ChatServiceServicer_to_server(ChatServicer(), server)
     server.add_insecure_port('[::]:50051')
     server.start()
-    print("\nСервер запущен на порту 50051...\n")
+    print("Сервер запущен на порту 50051...\n")
 
     try:
         while True:
