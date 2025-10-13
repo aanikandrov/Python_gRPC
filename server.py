@@ -1,9 +1,8 @@
 import grpc
 from concurrent import futures
 import time
-
 from datetime import datetime
-import proto
+# import proto
 from proto import chat_pb2, chat_pb2_grpc
 
 class ChatServicer(chat_pb2_grpc.ChatServiceServicer):
@@ -27,7 +26,8 @@ class ChatServicer(chat_pb2_grpc.ChatServiceServicer):
 
     def ChatStream(self, request_iterator, context):
         for request in request_iterator:
-            print(f"Пришёл потоковый запрос \"{request.text}\" (от {request.sender} в {datetime.now().strftime("%H:%M:%S")})")
+            current_time = datetime.now().strftime("%H:%M:%S")
+            print(f"Пришёл потоковый запрос \"{request.text}\" (от {request.sender} в {current_time})")
 
             response = chat_pb2.MessageResponse(
                 text=f"{request.text[::-1]}", # сообщение в обратном порядке
