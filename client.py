@@ -5,7 +5,7 @@ import time
 
 def client_run():
     print()
-    channel = grpc.insecure_channel('localhost:50051')
+    channel = grpc.insecure_channel('server:50051')
     stub = chat_pb2_grpc.ChatServiceStub(channel)
 
     # Простой запрос-ответ
