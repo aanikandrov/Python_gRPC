@@ -5,7 +5,7 @@ Python gRPC
 - Сервер ревёрсит сообщения клиента
 - Есть общение единичными запросами (Unary RPC) и потоком (Streaming RPC)
 
-ЛАБА 1
+## ЛАБА 1
 
 Работа сервера:
 
@@ -16,6 +16,6 @@ Python gRPC
 <img width="644" height="499" alt="image" src="https://github.com/user-attachments/assets/3230e5be-72df-49c0-a2eb-7617ebec1a27" />
 
 
-ЛАБА 2
+## ЛАБА 2
 
 <img width="889" height="425" alt="image" src="https://github.com/user-attachments/assets/19735996-cbd3-4e45-85a9-b7542007f537" />
