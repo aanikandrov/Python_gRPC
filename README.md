@@ -18,4 +18,6 @@ Python gRPC
 
 ## ЛАБА 2
 
+Его величество Docker:
+
 <img width="889" height="425" alt="image" src="https://github.com/user-attachments/assets/19735996-cbd3-4e45-85a9-b7542007f537" />
