@@ -1,7 +1,7 @@
 // Версия синтаксиса
 syntax = "proto3";
 
-// ОПРЕДЕЛЕНИЕ СЕРВИСА
+// Сервис (важный крч)
 service ChatService {
   // Простой RPC - запрос-ответ
   rpc SendMessage (MessageRequest) returns (MessageResponse) {}
@@ -11,6 +11,7 @@ service ChatService {
 }
 
 
+// Сообщения
 
 message MessageRequest {
   string text = 1;

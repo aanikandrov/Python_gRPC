@@ -22,8 +22,6 @@ def client_run():
     time.sleep(4)
 
 
-
-
     # Потоковая передача
     def generate_messages():
         messages = ["Как дела", "Что нового", "Скинь лабу по ТСиОСМ", "Пока"]
