@@ -7,6 +7,10 @@ services:
       - "50051:50051"
     networks:
       - grpc-network
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+    environment:
+        - TZ=Europe/Moscow
     tty: true
     stdin_open: true
 
@@ -20,6 +24,10 @@ services:
       - grpc-network
     stdin_open: true
     tty: true
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+    environment:
+      - TZ=Europe/Moscow
 
 networks:
   grpc-network:

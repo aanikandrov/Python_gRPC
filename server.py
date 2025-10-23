@@ -7,6 +7,7 @@ from proto import chat_pb2, chat_pb2_grpc
 
 class ChatServicer(chat_pb2_grpc.ChatServiceServicer):
 
+    # тут запрос
     def SendMessage(self, request, context):
 
         # Получил сообщение от клиента
@@ -23,7 +24,7 @@ class ChatServicer(chat_pb2_grpc.ChatServiceServicer):
         # Возвращает ответ
         return response
 
-
+    # тут итератор (много запросов)
     def ChatStream(self, request_iterator, context):
         for request in request_iterator:
             current_time = datetime.now().strftime("%H:%M:%S")
