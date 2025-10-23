@@ -18,7 +18,7 @@ class ChatServicer(chat_pb2_grpc.ChatServiceServicer):
             sender="server",
             timestamp=datetime.now().strftime("%H:%M:%S")
         )
-        print(f"Отправил ответ: \"{response.text}\"\n")
+        print(f"Отправил ответ: \"{response.text}\"")
 
         # Возвращает ответ
         return response
@@ -34,23 +34,24 @@ class ChatServicer(chat_pb2_grpc.ChatServiceServicer):
                 sender="server",
                 timestamp=datetime.now().strftime("%H:%M:%S")
             )
-            print(f"Ответил: \"{response.text}\"\n")
+            print(f"Ответил: \"{response.text}\"")
 
             # yield - ключевое слово для создания генераторов
                 # return - останавливает функцию
                 # yield - ставит на паузу, возвращает значение, сохраняет состояние функции
                     # чтобы продолжить с того места где остановились в следующий вызов
+            time.sleep(4)
             yield response
 
 
 def server_run():
-    print()
+    # print()
 
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=10))
     chat_pb2_grpc.add_ChatServiceServicer_to_server(ChatServicer(), server)
-    server.add_insecure_port('[::]:50051')
+    server.add_insecure_port('0.0.0.0:50051')
     server.start()
-    print("Сервер запущен на порту 50051...\n")
+    print("Сервер запущен на порту 50051...")
 
     try:
         while True:

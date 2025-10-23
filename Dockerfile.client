@@ -1,11 +1,12 @@
-FROM python:3.9-slim
+FROM python:3.9
 
 WORKDIR /app
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY proto/ ./proto/
+COPY chat.proto .
 COPY client.py .
+COPY proto/ ./proto/
 
-CMD ["sh", "-c", "sleep 10 && python client.py"]
+RUN pip install -r requirements.txt
+
+CMD ["sh", "-c", "sleep 3 && python -u client.py"]

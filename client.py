@@ -4,7 +4,7 @@ import time
 
 
 def client_run():
-    print()
+    # print()
     channel = grpc.insecure_channel('server:50051')
     stub = chat_pb2_grpc.ChatServiceStub(channel)
 
@@ -17,23 +17,24 @@ def client_run():
         text=message_text,
         sender="client"
     )
+
     response = stub.SendMessage(request)
-    print(f"Пришёл ответ: \"{response.text}\" (от {response.sender} в {response.timestamp})\n")
+    print(f"Пришёл ответ: \"{response.text}\" (от {response.sender} в {response.timestamp})")
+    time.sleep(4)
 
     # Потоковая передача
-
     def generate_messages():
         messages = ["Как дела", "Что нового", "Скинь лабу по ТСиОСМ", "Пока"]
 
         for msg in messages:
             print(f"Отправил потоковый запрос \"{msg}\"")
             yield chat_pb2.MessageRequest(text=msg, sender="client")
-            time.sleep(1)
+            time.sleep(4)
 
     responses = stub.ChatStream(generate_messages())
 
     for response in responses:
-        print(f"Пришёл ответ: {response.text} (от {response.sender} в {response.timestamp})\n")
+        print(f"Пришёл ответ: {response.text} (от {response.sender} в {response.timestamp})")
 
 
 if __name__ == '__main__':

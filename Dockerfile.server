@@ -1,13 +1,12 @@
-FROM python:3.9-slim
+FROM python:3.9
 
 WORKDIR /app
 
 COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
-
-COPY proto/ ./proto/
+COPY chat.proto .
 COPY server.py .
+COPY proto/ ./proto/
 
-EXPOSE 50051
+RUN pip install -r requirements.txt
 
-CMD ["python", "server.py"]
+CMD ["python", "-u", "server.py"]
