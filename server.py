@@ -48,9 +48,12 @@ class ChatServicer(chat_pb2_grpc.ChatServiceServicer):
 def server_run():
     # print()
 
+    # 10 потоков для обработки запросов
     server = grpc.server(futures.ThreadPoolExecutor(max_workers=10))
     chat_pb2_grpc.add_ChatServiceServicer_to_server(ChatServicer(), server)
+    # слушаем порт
     server.add_insecure_port('0.0.0.0:50051')
+    # в фоновом режиме
     server.start()
     print("Сервер запущен на порту 50051...")
 

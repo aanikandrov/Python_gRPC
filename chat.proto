@@ -10,10 +10,11 @@ service ChatService {
   rpc ChatStream (stream MessageRequest) returns (stream MessageResponse) {}
 }
 
-// ОПРЕДЕЛЕНИЕ СООБЩЕНИЙ
+
+
 message MessageRequest {
-  string text = 1;    // Поле "text" типа string, тег №1
-  string sender = 2;  // Поле "sender" типа string, тег №2
+  string text = 1;
+  string sender = 2;
 }
 
 message MessageResponse {

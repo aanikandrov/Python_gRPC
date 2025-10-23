@@ -9,7 +9,6 @@ def client_run():
     stub = chat_pb2_grpc.ChatServiceStub(channel)
 
     # Простой запрос-ответ
-
     message_text = "Привет!"
     print(f"Отправил единичный запрос \"{message_text}\"")
 
@@ -21,6 +20,9 @@ def client_run():
     response = stub.SendMessage(request)
     print(f"Пришёл ответ: \"{response.text}\" (от {response.sender} в {response.timestamp})")
     time.sleep(4)
+
+
+
 
     # Потоковая передача
     def generate_messages():
